@@ -24,6 +24,30 @@
           "value": "该猜想研究十进制前缀区间中最小素数的算术性质，询问所拼接后缀的数值是否总能严格小于给定的前缀。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence starts at 1, the definition allows exponent zero, and the bound applies to positive suffix widths. A prime prefix has itself as its least prefix prime under that definition.",
+        "correspondence": {
+          "conclusion": "The conclusion is the strict inequality k < n. The target is the positive universal assertion, and the referenced theorem of Trureturing establishes its negation.",
+          "correspondence": "The defining set, natural infimum, universal quantifiers, chained assumptions, equality and strict conclusion are present verbatim in the frozen Lean source with the same meanings as both decoded language versions.",
+          "definitions": "The decimal-prefix interval is closed below and open above, with a natural exponent including zero. The natural infimum gives the least prefix prime for nonempty sets. Concatenation with a suffix of m places is n times ten to the m plus k.",
+          "hypotheses": "All variables are natural numbers. Both n and the appended length m must be positive, and the suffix value k must be less than ten to the m. The conditional claim applies when the concatenation equals a(n).",
+          "reviewer": "site-review-Ci8qj1wziamiC7hAbWbhrHJU5BH1B7oZ5BnCJSCDA_g",
+          "scope": "The supplied OEIS entry explicitly poses one conjecture. Its existence argument, sequence-index identity and cross-referenced sequences are recorded separately in the review evidence. The fixed answer covers the entire stated suffix conjecture.",
+          "source_statement": "OEIS A018800 NAME defines the least prime beginning with n, OFFSET starts at 1, and the first COMMENTS entry asks for the strict numerical suffix inequality. The frozen English statement preserves this positive conjecture."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses Nat.Prime, natural powers, arithmetic and sInf. The dated Sloane note supplies the source context for existence. The cited Trureturing declaration negates the definitionally identical claim.",
+        "domains": "Natural numbers in Lean model the positive prefix and positive suffix width with explicit inequalities, and model the nonnegative suffix value with the upper bound. The infimum is taken over natural primes.",
+        "evidence": {
+          "audit_sha256": "6d290b7a7ee5a676a815b4679ed9c0c2aa06e74fa2927ca368bbeb4b58dc9bba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4b0095ec08bcd86edc75cdcdbd6290f7aec1a7f5717e15d3da72f7c2c9b23554"
+        },
+        "nonvacuity": "The entry contains the data value 11 at the first index and the referenced certificate establishes that least-prime value. Thus the domain and equality assumptions are simultaneously realizable.",
+        "preparer": "site-publication-7da93b5c8709d01bd8c9b118412347b1ed7ffdb3",
+        "reviewer": "site-review-Ci8qj1wziamiC7hAbWbhrHJU5BH1B7oZ5BnCJSCDA_g",
+        "source_sha256": "7f5398da08017476a4fa9bf34dd87a1b40fb7a1b90dacf038bc5a50724b5562d",
+        "target_digest": "7eea4f85ad2aa97e41656c38589805c6623e257a3d86ac3db9552aa0d5e14eb1"
+      },
       "source": {
         "authors": [
           "Amarnath Murthy"
@@ -34,7 +58,7 @@
         "revision": "7da93b5c8709d01bd8c9b118412347b1ed7ffdb3",
         "sha256": "7f5398da08017476a4fa9bf34dd87a1b40fb7a1b90dacf038bc5a50724b5562d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7eea4f85ad2aa97e41656c38589805c6623e257a3d86ac3db9552aa0d5e14eb1"
     }
   }

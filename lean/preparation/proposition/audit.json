@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Exponent zero is included. Its interval contains precisely n among natural numbers, so a prime n belongs to the set and all intervals start at or above n.",
+      "clause": "prefix-minimum",
+      "conclusion": "The defining value a(n) is the least member when the set is nonempty. The frozen function murthyLeastPrimePrefix uses sInf on precisely this natural-number set.",
+      "definitions": "The frozen definition is the natural infimum of exactly the primes in the half-open intervals from n times ten to the exponent through (n+1) times ten to the exponent. The manuscript calls the exponent j and Lean calls it m.",
+      "dependencies": "Mathlib supplies natural-number exponentiation, primality, sets and the natural infimum. The original NAME, OFFSET and PARI code provide independent textual evidence for the decimal-interval interpretation.",
+      "hypotheses": "The surrounding conjecture restricts n to positive natural numbers. Membership requires Nat.Prime p together with both the inclusive lower and strict upper interval bounds for a single exponent.",
+      "nonvacuity": "Sloane supplies a general existence argument in the second COMMENTS entry. The first published sequence value is 11, and the registered certificate establishes the corresponding least-prime value at prefix 1.",
+      "quantifiers": "For each positive natural prefix n, the set ranges over every natural prime p and permits any natural exponent witnessing the decimal prefix relation.",
+      "scope_and_credit": "The sequence definition belongs to David W. Wilson’s OEIS A018800. Sloane’s 2014 comment concerns existence. Murthy’s 2002 comment proposes the subsequent strict bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is prime, a(n) equals n using exponent zero. A positive suffix length is required in the bound, and zero-valued or zero-padded suffixes are allowed by the upper bound.",
+      "clause": "suffix-domain-and-boundary",
+      "conclusion": "These assumptions precisely determine the eligible concatenations n times ten to the m plus k. The prime-prefix boundary fact stated in the manuscript follows from the defining set.",
+      "definitions": "A suffix of m decimal places represents a number k between zero and ten to the m minus one, including zero padding. The prefix function separately permits an exponent of zero.",
+      "dependencies": "The half-open decimal interval definition and natural arithmetic encode the suffix of the indicated width without an additional digit representation assumption.",
+      "hypotheses": "The Lean implications 1 ≤ n, 1 ≤ m and k < 10 ^ m correspond to the manuscript assumptions. The natural type supplies the lower bound zero on k.",
+      "nonvacuity": "The source data starts at n equal to 1. The fixed certificate establishes a(1) equal to 11, which has a nonempty one-place suffix of value 1 satisfying all domain conditions.",
+      "quantifiers": "The universally quantified n, m and k are natural numbers, and the inequalities restrict n and the suffix length m to positive values for each instance.",
+      "scope_and_credit": "The nonempty suffix reading is recorded in the archived formalization of Murthy’s comment. Wilson’s original sequence includes prime prefixes without requiring appended digits, as the source programs also show.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index n equal to 1 is included by OFFSET 1,1. The fixed certificate uses m equal to 1 and k equal to 1, and the conclusion remains strict at equality.",
+      "clause": "universal-suffix-bound",
+      "conclusion": "The positive frozen proposition concludes k < n for each qualifying triple. A proof of its negation resolves the original conjecture in the disproof direction.",
+      "definitions": "The symbol a(n) refers to the same least-prefix-prime function already defined. The expression n times ten to the m plus k concatenates the prefix and a suffix of width m.",
+      "dependencies": "The conclusion uses the natural order and arithmetic together with the preceding infimum definition. The pinned upstream claim unfolds to the very same proposition after renaming.",
+      "hypotheses": "The implication chain requires positive n, positive m, k strictly below ten to the m, and equality of the least-prefix-prime value to the concatenated number.",
+      "nonvacuity": "The first DATA value and the fixed theorem establish an actual eligible triple with prefix 1, suffix length 1, suffix value 1 and a(1) equal to 11.",
+      "quantifiers": "The conjecture ranges universally over all natural n, m and k. Each allowed triple for which the concatenation equality holds is subject to the strict suffix inequality.",
+      "scope_and_credit": "The first COMMENTS entry credits the conjecture to Amarnath Murthy on May 01 2002. Trureturing’s fixed theorem result supplies the complete later disproof, and Sloane receives credit for the earlier existence argument.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4b0095ec08bcd86edc75cdcdbd6290f7aec1a7f5717e15d3da72f7c2c9b23554",
+  "repository": "lean4human/L4H-20261210-153406-5C77-MurthyLeastPrimePrefixSuffixBound",
+  "reviewer_operation": "site-review-Ci8qj1wziamiC7hAbWbhrHJU5BH1B7oZ5BnCJSCDA_g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full archived OEIS A018800 entry including NAME, DATA, OFFSET, COMMENTS, LINKS, FORMULA, all program sections, CROSSREFS and AUTHOR. Its only explicitly posed conjecture is Murthy’s May 01 2002 strict suffix bound. The first two sections of the frozen mathematical manuscript and its assumptions encode the entire statement, from the least-prime definition to the quantifiers, positive prefix and suffix width, nonnegative bounded suffix, concatenation equality and strict conclusion. The explicit existence argument of Sloane and the formula attributed to Michel Marcus address distinct statements. The published references retain the proposer and a separately identified complete later disproof. Both language versions and the frozen target agree with this scope.",
+  "source_digest": "7f5398da08017476a4fa9bf34dd87a1b40fb7a1b90dacf038bc5a50724b5562d",
+  "target_id": "proposition"
+}

@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $a(n)$ be the smallest prime whose decimal expansion begins with the decimal expansion of $n$ (OEIS A018800). Using decimal prefix intervals, define\n$$a(n)=\\inf\\{p\\in\\mathbb{N}: p\\text{ is prime and }\\exists j\\in\\mathbb{N},\\ n10^j\\le p<(n+1)10^j\\}.$$\nThe infimum is taken in $\\mathbb{N}$ and gives the least element of the set when it is nonempty. The exponent $j=0$ is allowed in this definition.",
+      "id": "prefix-minimum",
+      "lean_fragment": "noncomputable def murthyLeastPrimePrefix (n : ℕ) : ℕ :=\n  sInf {p : ℕ |\n    Nat.Prime p ∧\n      ∃ m : ℕ, n * 10 ^ m ≤ p ∧ p < (n + 1) * 10 ^ m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All quantified variables are natural numbers, with $n\\ge 1$, $m\\ge 1$ and $k<10^m$. A suffix has $m$ decimal places, padded with leading zeros if needed. The prefix-prime definition allows zero appended digits, so a prime $n$ has $a(n)=n$.",
+      "id": "suffix-domain-and-boundary",
+      "lean_fragment": "noncomputable def murthyLeastPrimePrefix (n : ℕ) : ℕ :=\n  sInf {p : ℕ |\n    Nat.Prime p ∧\n      ∃ m : ℕ, n * 10 ^ m ≤ p ∧ p < (n + 1) * 10 ^ m}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n m k : ℕ,\n    1 ≤ n →\n    1 ≤ m →\n    k < 10 ^ m →\n    murthyLeastPrimePrefix n = n * 10 ^ m + k →\n    k < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Murthy conjectured that whenever $a(n)$ is obtained by appending a nonempty decimal suffix of length $m\\ge 1$ and value $k$ to $n$, the suffix value is strictly less than $n$. In other words, for every positive integer $n$, every integer $m\\ge 1$ and every integer $k$ with $0\\le k<10^m$,\n$$a(n)=n10^m+k\\quad\\Longrightarrow\\quad k<n.$$\nIs this conjecture true?",
+      "id": "universal-suffix-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n m k : ℕ,\n    1 ≤ n →\n    1 ≤ m →\n    k < 10 ^ m →\n    murthyLeastPrimePrefix n = n * 10 ^ m + k →\n    k < n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7da93b5c8709d01bd8c9b118412347b1ed7ffdb3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition makes prefix membership and the concatenation width explicit using natural arithmetic. The fixed Trureturing certificate refutes the complete universal claim at the first sequence index.",
+      "credit": "David W. Wilson authored OEIS A018800. Amarnath Murthy proposed the suffix bound on May 01 2002. N. J. A. Sloane supplied the existence argument on November 14 2014. Trureturing supplied the fixed Lean disproof.",
+      "motivation": "Murthy’s 2002 conjecture asks whether every nonempty decimal suffix of the least prime beginning with a given positive integer has strictly smaller numerical value than that integer.",
+      "statement": "For a positive integer $n$, let $a(n)$ be the smallest prime whose decimal expansion begins with the decimal expansion of $n$ (OEIS A018800). Using decimal prefix intervals, define\n$$a(n)=\\inf\\{p\\in\\mathbb{N}: p\\text{ is prime and }\\exists j\\in\\mathbb{N},\\ n10^j\\le p<(n+1)10^j\\}.$$\nThe infimum is taken in $\\mathbb{N}$ and gives the least element of the set when it is nonempty. The exponent $j=0$ is allowed in this definition.\n\nMurthy conjectured that whenever $a(n)$ is obtained by appending a nonempty decimal suffix of length $m\\ge 1$ and value $k$ to $n$, the suffix value is strictly less than $n$. In other words, for every positive integer $n$, every integer $m\\ge 1$ and every integer $k$ with $0\\le k<10^m$,\n$$a(n)=n10^m+k\\quad\\Longrightarrow\\quad k<n.$$\nIs this conjecture true?",
+      "title": "Murthy’s conjecture on the suffix of the least prime with a given decimal prefix"
+    },
+    "zh": {
+      "contribution": "冻结命题以自然数区间定义前缀素数，并明确拼接后缀的位数和取值范围。Trureturing 的固定 Lean 声明在数列首项给出反例，完整否证所录全称猜想。",
+      "credit": "David W. Wilson 是 OEIS A018800 数列作者。Amarnath Murthy 于 2002 年 5 月 1 日提出后缀猜想。N. J. A. Sloane 于 2014 年 11 月 14 日提供存在性论证。Trureturing 提供固定版本的 Lean 否证。",
+      "motivation": "Murthy 于 2002 年提出猜想，询问以给定正整数开头的最小素数若具有非空十进制后缀，该后缀的数值是否总严格小于前缀。",
+      "statement": "设 $n$ 为正整数，$a(n)$ 为十进制表示以 $n$ 的十进制表示开头的最小素数（OEIS A018800）。利用十进制前缀区间，定义\n$$a(n)=\\inf\\{p\\in\\mathbb{N}: p\\text{ 为素数且 }\\exists j\\in\\mathbb{N},\\ n10^j\\le p<(n+1)10^j\\}.$$\n下确界在 $\\mathbb{N}$ 中取值，集合非空时即为其最小元。此定义允许 $j=0$。\n\nMurthy 猜想，若 $a(n)$ 是在 $n$ 后拼接一个长度为 $m\\ge 1$、数值为 $k$ 的非空十进制后缀所得到的数，则后缀的数值严格小于 $n$。即对于任意正整数 $n$、整数 $m\\ge 1$ 以及满足 $0\\le k<10^m$ 的整数 $k$，均有\n$$a(n)=n10^m+k\\quad\\Longrightarrow\\quad k<n.$$\n该猜想是否成立？",
+      "title": "Murthy 关于具有给定十进制前缀的最小素数后缀的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153406-5C77-MurthyLeastPrimePrefixSuffixBound",
+  "review_scope": {
+    "boundary_cases": "The sequence starts at 1, the definition allows exponent zero, and the bound applies to positive suffix widths. A prime prefix has itself as its least prefix prime under that definition.",
+    "correspondence": {
+      "conclusion": "The conclusion is the strict inequality k < n. The target is the positive universal assertion, and the referenced theorem of Trureturing establishes its negation.",
+      "correspondence": "The defining set, natural infimum, universal quantifiers, chained assumptions, equality and strict conclusion are present verbatim in the frozen Lean source with the same meanings as both decoded language versions.",
+      "definitions": "The decimal-prefix interval is closed below and open above, with a natural exponent including zero. The natural infimum gives the least prefix prime for nonempty sets. Concatenation with a suffix of m places is n times ten to the m plus k.",
+      "hypotheses": "All variables are natural numbers. Both n and the appended length m must be positive, and the suffix value k must be less than ten to the m. The conditional claim applies when the concatenation equals a(n).",
+      "reviewer": "site-review-Ci8qj1wziamiC7hAbWbhrHJU5BH1B7oZ5BnCJSCDA_g",
+      "scope": "The supplied OEIS entry explicitly poses one conjecture. Its existence argument, sequence-index identity and cross-referenced sequences are recorded separately in the review evidence. The fixed answer covers the entire stated suffix conjecture.",
+      "source_statement": "OEIS A018800 NAME defines the least prime beginning with n, OFFSET starts at 1, and the first COMMENTS entry asks for the strict numerical suffix inequality. The frozen English statement preserves this positive conjecture."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses Nat.Prime, natural powers, arithmetic and sInf. The dated Sloane note supplies the source context for existence. The cited Trureturing declaration negates the definitionally identical claim.",
+    "domains": "Natural numbers in Lean model the positive prefix and positive suffix width with explicit inequalities, and model the nonnegative suffix value with the upper bound. The infimum is taken over natural primes.",
+    "nonvacuity": "The entry contains the data value 11 at the first index and the referenced certificate establishes that least-prime value. Thus the domain and equality assumptions are simultaneously realizable.",
+    "preparer": "site-publication-7da93b5c8709d01bd8c9b118412347b1ed7ffdb3",
+    "reviewer": "site-review-Ci8qj1wziamiC7hAbWbhrHJU5BH1B7oZ5BnCJSCDA_g",
+    "source_sha256": "7f5398da08017476a4fa9bf34dd87a1b40fb7a1b90dacf038bc5a50724b5562d",
+    "target_digest": "7eea4f85ad2aa97e41656c38589805c6623e257a3d86ac3db9552aa0d5e14eb1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amarnath Murthy"
+    ],
+    "locator": "OEIS A018800, NAME and OFFSET, COMMENTS first comment attributed to Amarnath Murthy, May 01 2002.",
+    "path": "README.md",
+    "prior_credit": "David W. Wilson authored the sequence entry. Amarnath Murthy proposed the strict suffix inequality on May 01 2002. N. J. A. Sloane supplied a general existence argument on November 14 2014. Trureturing subsequently provided a complete Lean refutation of Murthy’s conjecture at $n=m=k=1$ in MurthyLeastPrimePrefixSuffixRefutation.result.",
+    "revision": "7da93b5c8709d01bd8c9b118412347b1ed7ffdb3",
+    "sha256": "7f5398da08017476a4fa9bf34dd87a1b40fb7a1b90dacf038bc5a50724b5562d"
+  },
+  "source_digest": "7f5398da08017476a4fa9bf34dd87a1b40fb7a1b90dacf038bc5a50724b5562d",
+  "sources": {
+    "README.md": {
+      "sha256": "7f5398da08017476a4fa9bf34dd87a1b40fb7a1b90dacf038bc5a50724b5562d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def murthyLeastPrimePrefix (n : ℕ) : ℕ :=\n  sInf {p : ℕ |\n    Nat.Prime p ∧\n      ∃ m : ℕ, n * 10 ^ m ≤ p ∧ p < (n + 1) * 10 ^ m}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n m k : ℕ,\n    1 ≤ n →\n    1 ≤ m →\n    k < 10 ^ m →\n    murthyLeastPrimePrefix n = n * 10 ^ m + k →\n    k < n\n",
+    "state": "preparing",
+    "target_digest": "7eea4f85ad2aa97e41656c38589805c6623e257a3d86ac3db9552aa0d5e14eb1"
+  },
+  "target_id": "proposition"
+}
